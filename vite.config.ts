@@ -3,18 +3,17 @@ import tailwindcss from '@tailwindcss/vite'
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { resolve } from 'path';
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    nodePolyfills({
-      include: ['buffer', 'stream', 'util', 'zlib', 'process'],
-      globals: {
-        Buffer: true,
-        global: true,
-        process: true,
-      },
-    }),
-  ],
+  plugins: [tailwindcss(), nodePolyfills({
+    include: ['buffer', 'stream', 'util', 'zlib', 'process'],
+    globals: {
+      Buffer: true,
+      global: true,
+      process: true,
+    },
+  }), cloudflare()],
   resolve: {
     alias: {
       stream: 'stream-browserify',
